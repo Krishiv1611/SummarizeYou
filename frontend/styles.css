@@ -1,0 +1,141 @@
+body {
+  margin: 0;
+  background-color: #0b0b0b;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  width: 360px;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #181818;
+  border-bottom: 1px solid #2a2a2a;
+  box-shadow: 0 2px 10px rgba(255, 0, 0, 0.1);
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+}
+
+.header h1 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.header h1 span {
+  color: #ff2b2b;
+}
+
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #444 #111;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 12px;
+  line-height: 1.5;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease;
+}
+
+.user {
+  background: #ff4444;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 0 10px rgba(255, 50, 50, 0.2);
+}
+
+.bot {
+  background: #1d1d1d;
+  border: 1px solid #2b2b2b;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.input-container {
+  display: flex;
+  padding: 10px;
+  background: #121212;
+  border-top: 1px solid #2a2a2a;
+}
+
+textarea {
+  flex: 1;
+  background: #0f0f0f;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 8px;
+  resize: none;
+  height: 50px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+button {
+  background: linear-gradient(145deg, #ff0000, #ff4d4d);
+  border: none;
+  color: white;
+  margin-left: 8px;
+  padding: 0 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.2s;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #ff1a1a, #ff6666);
+}
+
+.typing {
+  color: #aaa;
+  font-style: italic;
+  font-size: 13px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
