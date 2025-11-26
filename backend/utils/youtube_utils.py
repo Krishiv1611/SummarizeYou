@@ -31,7 +31,14 @@ def fetch_transcript(url: str) -> str:
     print(f"[INFO] Fetching transcript for video ID: {video_id}")
 
     try:
-        transcript = YouTubeTranscriptApi.get_transcript(video_id, languages=["en"])
+        # transcript = YouTubeTranscriptApi.get_transcript(video_id, languages=["en"])
+        # Fix for installed version which uses instance methods
+        api = YouTubeTranscriptApi()
+        transcript_obj = api.fetch(video_id, languages=["en", "hi"])
+        if hasattr(transcript_obj, 'to_raw_data'):
+            transcript = transcript_obj.to_raw_data()
+        else:
+            transcript = transcript_obj
     except TranscriptsDisabled:
         raise RuntimeError("Transcripts are disabled for this video.")
     except NoTranscriptFound:

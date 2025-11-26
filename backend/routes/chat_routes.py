@@ -56,4 +56,7 @@ Assistant:
         }
 
     except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"[ERROR] Chat failed: {e}")
         raise HTTPException(status_code=500, detail=f"Chat failed: {str(e)}")

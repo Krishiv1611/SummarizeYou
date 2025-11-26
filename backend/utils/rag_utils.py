@@ -43,8 +43,8 @@ def run_rag_pipeline(url: str, query: str) -> str:
         raise ValueError("Failed to initialize vector database for this video.")
 
     # Step 3: Perform retrieval
-    retriever = vectordb.as_retriever(search_kwargs={"k": 4})
-    relevant_docs = retriever.get_relevant_documents(query)
+    retriever = vectordb.as_retriever(search_kwargs={"k": 20})
+    relevant_docs = retriever.invoke(query)
     context = "\n\n".join([doc.page_content for doc in relevant_docs])
 
     if not relevant_docs:

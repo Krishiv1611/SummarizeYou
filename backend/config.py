@@ -18,7 +18,7 @@ if not HUGGINGFACE_API_KEY:
 # -----------------------------
 # Models
 # -----------------------------
-MODEL_NAME = os.getenv("MODEL_NAME", "llama-3.1-70b-versatile")
+MODEL_NAME = os.getenv("MODEL_NAME", "llama-3.3-70b-versatile")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
 # -----------------------------
