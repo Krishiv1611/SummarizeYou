@@ -1,175 +1,145 @@
-# 🎬 SummarizeYou — YouTube RAG Chatbot  
+# 🎬 SummarizeYou — YouTube RAG Chatbot
 
-> 🧠 An AI-powered YouTube assistant that summarizes, answers questions, and chats with any video — directly from YouTube!  
+> 🧠 **An AI-powered YouTube assistant that summarizes, answers questions, and chats with any video — directly from YouTube!**
 
----
-
-## 🚀 Overview  
-
-**SummarizeYou** is a YouTube-integrated chatbot built with a **RAG (Retrieval-Augmented Generation)** architecture.  
-It extracts video transcripts, creates embeddings, stores them in a vector database, and lets you chat with the video using advanced LLMs.  
-
-You can use it through a **Chrome Extension** that seamlessly plugs into YouTube, or interact via a **FastAPI backend**.  
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.95%2B-green)
+![LangChain](https://img.shields.io/badge/LangChain-0.2%2B-orange)
 
 ---
 
-## 🏗️ Tech Stack  
+## 🚀 Overview
 
-### 🧩 Backend (FastAPI)
-- ⚡ **FastAPI** — lightweight and fast web framework  
-- 🧬 **LangChain** — RAG pipeline and embedding management  
-- 🧠 **ChromaDB** — local vector store for semantic search  
-- 🤗 **Hugging Face** — embeddings and LLMs  
-- 🧰 **Groq API / OpenAI Compatible Models** — for answering questions and summarization  
-- 🧾 **YouTube Transcript API** — transcript fetching and preprocessing  
+**SummarizeYou** is a sophisticated Chrome Extension and Backend system that allows you to have a conversation with any YouTube video. It uses **RAG (Retrieval-Augmented Generation)** to fetch video transcripts, understand the context, and provide accurate answers to your questions.
 
-### 🌐 Frontend (Chrome Extension)
-- 🧩 **Manifest v3**
-- 💬 **Popup UI** — to enter video URL or chat directly
-- ⚙️ **Background Script** — connects to backend API
-- 🎨 **Tailwind-styled popup** for a clean, modern look  
+Whether it's a 3-hour lecture or a quick tutorial, **SummarizeYou** helps you extract key insights in seconds.
 
 ---
 
-## 📁 Project Structure 
-youtube-rag-chatbot/
-│
-├── backend/
-│ ├── main.py # FastAPI entry point
-│ ├── config.py # Environment variables and app config
-│ ├── requirements.txt # Dependencies list
-│ ├── .env # API keys (ignored by Git)
-│ │
-│ ├── routes/
-│ │ ├── youtube_routes.py # Endpoints for transcript fetching
-│ │ └── chat_routes.py # Endpoints for RAG-based chat
-│ │
-│ ├── utils/
-│ │ ├── youtube_utils.py # Handles fetching and saving YouTube transcripts
-│ │ ├── rag_utils.py # Core RAG logic (retrieval + generation)
-│ │ ├── embeddings.py # Embedding generation + vector storage setup
-│ │ ├── history.py # Handles chat history saving/loading
-│ │ └── init.py
-│ │
-│ ├── data/
-│ │ ├── transcripts/ # Stores raw YouTube transcripts
-│ │ ├── vectorstore/ # Chroma vector database files
-│ │ └── history/ # Stores chat history (per video/session)
-│ │
-│ ├── venv/ # Virtual environment
-│ └── pycache/
-│
-├── frontend/
-│ ├── manifest.json # Chrome extension manifest
-│ ├── popup.html # Main popup UI
-│ ├── popup.js # Handles API calls to backend
-│ ├── background.js # Runs in background for event handling
-│ ├── styles.css # Popup styling
-│ ├── icon16.png # Extension icon (16x16)
-│ ├── icon48.png # Extension icon (48x48)
-│ ├── icon128.png # Extension icon (128x128)
-│ └── assets/ # Optional assets (logos/UI images)
-│
-└── README.md
+## ✨ Key Features
+
+- **🎥 Chat with Any Video**: Ask questions and get instant answers based on the video content.
+- **🌍 Multi-Language Support**: Works with videos having **English** or **Hindi** captions (auto-generated included!).
+- **🧠 Advanced RAG Pipeline**: Uses **LangChain** and **ChromaDB** to retrieve the most relevant parts of the transcript (up to 20 chunks!) for accurate context.
+- **⚡ Blazing Fast AI**: Powered by **Groq** (Llama 3.3 70B) for near-instant responses.
+- **🎨 Classy UI**: A premium, glassmorphic Chrome Extension design with smooth animations and a dark mode aesthetic.
+- **💾 Persistent Chat History**: Your conversations are saved locally, so you never lose context when switching tabs.
 
 ---
 
-## 🚀 Setup Instructions
+## 🏗️ Tech Stack
+
+### 🧩 Backend
+- **Framework**: FastAPI
+- **LLM**: Llama 3.3 70B (via Groq API)
+- **Embeddings**: HuggingFace (`all-MiniLM-L6-v2`)
+- **Vector Store**: ChromaDB
+- **Orchestration**: LangChain
+- **Transcripts**: `youtube-transcript-api`
+
+### 🌐 Frontend
+- **Type**: Chrome Extension (Manifest V3)
+- **Styling**: Custom CSS with Glassmorphism & Animations
+- **Font**: 'Outfit' (Google Fonts)
+- **State Management**: Chrome Storage API
+
+---
+
+## 🛠️ Installation & Setup
 
 ### 1️⃣ Clone the Repository
 ```bash
 git clone https://github.com/Krishiv1611/SummarizeYou.git
-cd SummarizeYou/backend
-2️⃣ Create a Virtual Environment
+cd SummarizeYou
+```
+
+### 2️⃣ Backend Setup
+Navigate to the backend folder and set up the Python environment.
+
+```bash
+cd backend
 python -m venv venv
+# Windows:
 venv\Scripts\activate
+# Mac/Linux:
+# source venv/bin/activate
 
-3️⃣ Install Dependencies
 pip install -r requirements.txt
+```
 
-4️⃣ Add Environment Variables
+**Configure Environment Variables:**
+Create a `.env` file in the `backend/` directory:
 
-Create a .env file inside /backend:
+```env
+GROQ_API_KEY=your_groq_api_key_here
+HUGGINGFACEHUB_API_TOKEN=your_huggingface_token_here
+MODEL_NAME=llama-3.3-70b-versatile
+```
 
-OPENAI_API_KEY=your_api_key_here
-HUGGINGFACE_API_KEY=your_api_key_here
-
-5️⃣ Run FastAPI Server
+**Run the Server:**
+```bash
 uvicorn main:app --reload
+```
+*The server will start at `http://127.0.0.1:8000`*
 
+### 3️⃣ Frontend Setup (Chrome Extension)
+1. Open Google Chrome and go to `chrome://extensions/`.
+2. Toggle **Developer mode** (top right corner).
+3. Click **Load unpacked**.
+4. Select the `frontend/` folder from this repository.
+5. Pin the **SummarizeYou** icon 🎬 to your toolbar.
 
-The server starts at 👉 http://127.0.0.1:8000
+---
 
-💻 Load Chrome Extension
+## 💡 How to Use
 
-Open Chrome → go to chrome://extensions/
+1. **Open YouTube**: Navigate to any YouTube video you want to analyze.
+2. **Click the Extension**: Click the **SummarizeYou** icon in your toolbar.
+3. **Start Chatting**:
+   - The extension automatically detects the video URL.
+   - Type a question like *"Summarize this video"* or *"What are the key takeaways?"*.
+   - The AI will process the transcript (English or Hindi) and answer instantly.
+4. **Context Aware**: The chatbot remembers your conversation context for that specific video.
 
-Enable Developer Mode
+---
 
-Click Load Unpacked
+## 📂 Project Structure
 
-Select the frontend/ folder
+```
+SummarizeYou/
+├── backend/
+│   ├── main.py              # FastAPI entry point
+│   ├── config.py            # Configuration & Env vars
+│   ├── routes/              # API Endpoints (Chat, YouTube)
+│   ├── utils/               # RAG logic, Embeddings, Transcript fetching
+│   ├── data/                # Local storage for Transcripts & Vector DB
+│   └── requirements.txt     # Python dependencies
+│
+├── frontend/
+│   ├── manifest.json        # Extension configuration
+│   ├── popup.html           # Extension UI
+│   ├── popup.js             # Logic & API communication
+│   ├── styles.css           # Glassmorphic styling
+│   └── icons/               # App icons
+│
+└── README.md                # Documentation
+```
 
-The SummarizeYou icon 🎬 should appear in your toolbar
+---
 
-💡 Features
+## 🔒 Privacy & Security
 
-✅ Summarizes long YouTube videos in seconds
-✅ Ask follow-up questions conversationally
-✅ Stores chat history per video 🕒
-✅ Uses RAG with local vectorstore
-✅ Clean, minimal popup interface
-✅ Works for any video with captions
-✅ Backend powered by FastAPI
+- **Local Data**: Transcripts and vector embeddings are stored locally on your machine in the `backend/data/` directory.
+- **API Keys**: Your API keys are stored in `.env` and are **never** committed to version control.
+- **No External Tracking**: The extension only communicates with your local backend server.
 
-🧠 How It Works
+---
 
-Extract Transcript → via youtube-transcript-api
+## 📜 License
 
-Split Text → using RecursiveCharacterTextSplitter
+This project is licensed under the MIT License. Feel free to use, modify, and distribute!
 
-Embed Chunks → with Sentence Transformers
+---
 
-Store Vectors → in Chroma vectorstore
-
-Retrieve + Generate → RAG combines relevant chunks with LLM response
-
-Save Chat History → stored locally in /data/history/
-
-🧩 Example Usage
-
-Open a YouTube video 🎞️
-
-Click on the SummarizeYou extension icon
-
-Paste or detect the video link
-
-Click Analyze Video
-
-Ask questions like:
-
-“Summarize this video in 3 points”
-
-“What was the main idea at 5:30?”
-
-“List key takeaways”
-
-🔒 Security
-
-.env file is ignored by Git to protect API keys.
-
-Git history cleaned to remove sensitive data ✅
-
-All embeddings, transcripts, and history are stored locally on your machine.
-
-📜 License
-
-This project is licensed under the MIT License — free to use, modify, and distribute.
-
-👨‍💻 Author
-
-Krishiv Arora
-📧 Contact: [YourEmail@example.com
-]
-💼 GitHub: Krishiv1611
-
+**Made with ❤️ by Krishiv Arora**
